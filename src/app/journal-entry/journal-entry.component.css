@@ -1,0 +1,260 @@
+/* ========== STYLES GLOBAUX ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(to bottom, #e3f2fd, #f3e5f5);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* ========== CONTAINER PRINCIPAL ========== */
+.journal-container {
+  background: white;
+  max-width: 550px;
+  margin: 30px auto;
+  padding: 50px 40px;
+  border-radius: 25px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* ========== SECTION DE SALUTATION ========== */
+.greeting-section {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.greeting-section h1 {
+  color: #5c6bc0;
+  font-size: 32px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.greeting-section p {
+  color: #9e9e9e;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* ========== SECTIONS DU FORMULAIRE ========== */
+.form-section {
+  margin-bottom: 35px;
+}
+
+.form-section h2 {
+  color: #212121;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  letter-spacing: 0.5px;
+}
+
+/* ========== BOUTONS D'HUMEUR ========== */
+.mood-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.mood-buttons button {
+  background: white;
+  border: 2px solid #ffd54f;
+  border-radius: 15px;
+  padding: 15px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #424242;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(255, 213, 79, 0.2);
+}
+
+.mood-buttons button:hover {
+  background: #fffde7;
+  border-color: #ffca28;
+}
+
+.mood-buttons button.selected {
+  background: #fff9c4;
+  border-color: #fbc02d;
+  border-width: 3px;
+  box-shadow: 0 4px 15px rgba(251, 192, 45, 0.4);
+  font-weight: 700;
+}
+
+/* ========== CHAMPS DE SAISIE ========== */
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 16px 18px;
+  border: 2px solid #e0e0e0;
+  border-radius: 15px;
+  font-size: 14px;
+  font-family: 'Arial', sans-serif;
+  color: #424242;
+  outline: none;
+  background: #fafafa;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  border-color: #7e57c2;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(126, 87, 194, 0.1);
+}
+
+input[type="text"]:disabled,
+textarea:disabled {
+  background-color: #eeeeee;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+textarea {
+  resize: none;
+  min-height: 110px;
+}
+
+input[type="text"]::placeholder,
+textarea::placeholder {
+  color: #bdbdbd;
+  font-style: italic;
+}
+
+/* ========== COMPTEUR DE CARACTÈRES ========== */
+.char-count {
+  color: #9e9e9e;
+  font-size: 11px;
+  margin-top: 8px;
+  text-align: right;
+  font-style: italic;
+}
+
+/* ========== BOUTON DE SAUVEGARDE ========== */
+form button[type="button"] {
+  width: 100%;
+  background: linear-gradient(135deg, #7e57c2 0%, #5e35b1 100%);
+  color: white;
+  border: none;
+  border-radius: 18px;
+  padding: 18px;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  margin-top: 20px;
+  box-shadow: 0 8px 25px rgba(94, 53, 177, 0.35);
+}
+
+form button[type="button"]:hover:not(:disabled) {
+  background: linear-gradient(135deg, #6a1b9a 0%, #4a148c 100%);
+  box-shadow: 0 10px 30px rgba(94, 53, 177, 0.5);
+}
+
+form button[type="button"]:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+form button[type="button"]:disabled {
+  background: linear-gradient(135deg, #bdbdbd 0%, #9e9e9e 100%);
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+/* ========== MESSAGE DE SUCCÈS ========== */
+.success-message {
+  background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+  border: 2px solid #66bb6a;
+  border-radius: 15px;
+  padding: 18px;
+  margin-top: 25px;
+  text-align: center;
+}
+
+.success-message p {
+  color: #1b5e20;
+  font-weight: 700;
+  margin: 0;
+  font-size: 15px;
+}
+
+/* ========== PAGE DE CONNEXION ========== */
+.login-container {
+  background: white;
+  max-width: 450px;
+  margin: 120px auto;
+  padding: 60px 45px;
+  border-radius: 25px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+.login-container h2 {
+  color: #5c6bc0;
+  font-size: 30px;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.login-container p {
+  color: #757575;
+  margin-bottom: 35px;
+  font-size: 15px;
+}
+
+.login-container button {
+  width: 100%;
+  background: linear-gradient(135deg, #5c6bc0 0%, #7e57c2 100%);
+  color: white;
+  border: none;
+  border-radius: 18px;
+  padding: 16px;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  letter-spacing: 1.5px;
+  box-shadow: 0 8px 25px rgba(92, 107, 192, 0.35);
+}
+
+.login-container button:hover {
+  background: linear-gradient(135deg, #3f51b5 0%, #6a1b9a 100%);
+  box-shadow: 0 10px 30px rgba(92, 107, 192, 0.5);
+}
+
+/* ========== RESPONSIVE (Mobile) ========== */
+@media (max-width: 600px) {
+  .journal-container {
+    padding: 35px 25px;
+  }
+
+  .greeting-section h1 {
+    font-size: 26px;
+  }
+
+  .mood-buttons {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .mood-buttons button {
+    font-size: 12px;
+    padding: 12px 8px;
+  }
+
+  form button[type="button"] {
+    padding: 16px;
+    font-size: 14px;
+  }
+}

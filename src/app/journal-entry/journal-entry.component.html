@@ -1,0 +1,87 @@
+<!-- Condition d'affichage avec *ngIf -->
+<div *ngIf="isLoggedIn; else loginTemplate">
+  
+  <!-- Bandeau d'en-tête -->
+   <!-- Container principal -->
+  <div class="journal-container">
+    
+    <!-- En-tête avec INTERPOLATION {{ }} -->
+    <div class="greeting-section">
+      <h1>Bonjour {{ username }} !</h1>
+      <p>Aujourd'hui, le {{ currentDate | date:'dd/MM/yyyy' }}</p>
+    </div>
+
+    <!-- Formulaire -->
+    <form>
+      
+      <!-- SECTION 1: État d'esprit avec *ngFor -->
+      <div class="form-section">
+        <h2>1. TON ÉTAT D'ESPRIT</h2>
+        
+        <div class="mood-buttons">
+          <!-- Répétition avec *ngFor -->
+          <button 
+            type="button"
+            *ngFor="let mood of moods"
+            (click)="selectMood(mood.value)"
+            [class.selected]="selectedMood === mood.value">
+            {{ mood.emoji }} {{ mood.label }}
+          </button>
+        </div>
+      </div>
+
+      <!-- SECTION 2: Activité principale avec [(ngModel)] -->
+      <div class="form-section">
+        <h2>2. TON ACTIVITÉ PRINCIPALE</h2>
+        <input 
+          type="text" 
+          [(ngModel)]="activity"
+          name="activity"
+          [placeholder]="activityPlaceholder"
+          [disabled]="isSubmitting">
+      </div>
+
+      <!-- SECTION 3: Réflexion du jour avec [(ngModel)] -->
+      <div class="form-section">
+        <h2>3. TA RÉFLEXION DU JOUR</h2>
+        <textarea 
+          [(ngModel)]=" reflection"
+          name="reflection"
+          rows="4"
+          [placeholder]="reflectionPlaceholder"
+          (focus)="showCounter = true"
+          (blur)="showCounter = false"
+          [disabled]="isSubmitting">
+        </textarea>
+        
+        <!-- Affichage conditionnel avec *ngIf -->
+        <p *ngIf="showCounter" class="char-count">
+          {{ reflection.length }} caractères
+        </p>
+      </div>
+
+      <!-- Bouton de sauvegarde avec EVENT BINDING (click) -->
+      <button 
+        type="button"
+        (click)="saveEntry()"
+        [disabled]="isSubmitting || !isFormValid()">
+        {{ buttonText | uppercase }}
+      </button>
+
+      <!-- Message de succès avec *ngIf -->
+      <div *ngIf="showSuccessMessage" class="success-message">
+        <p>✅ Votre journal a été sauvegardé avec succès !</p>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<!-- Template alternatif avec ng-template (pour *ngIf else) -->
+<ng-template #loginTemplate>
+  <div class="login-container">
+    <h2>Bienvenue !</h2>
+    <p>Veuillez vous connecter</p>
+    <button (click)="login()">Se connecter</button>
+  </div>
+</ng-template>
